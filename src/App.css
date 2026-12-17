@@ -1,0 +1,72 @@
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: #14181d;
+  color: #eef1f4;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.page { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px; }
+.logo { font-size: 22px; letter-spacing: 3px; color: #ffb02e; }
+
+section { margin-top: 56px; }
+h2 { font-size: 34px; line-height: 1.2; }
+.lead { margin: 8px 0 24px; color: #aeb8c2; }
+.lead strong { color: #ffb02e; }
+
+.maps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+
+.map-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1f252c;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+.map-card.selected { border-color: #ffb02e; }
+
+.map-cover {
+  display: flex;
+  align-items: flex-end;
+  height: 130px;
+  padding: 12px;
+  color: #14181d;
+  font-size: 22px;
+  font-weight: 800;
+}
+.map-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 14px; }
+.map-place { color: #aeb8c2; font-size: 14px; }
+.map-body p { flex: 1; font-size: 15px; }
+
+button {
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #343d47;
+  color: #eef1f4;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #434e5a; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.selected button { background: #ffb02e; color: #14181d; }
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+.feature-card { display: flex; gap: 14px; }
+.feature-icon { font-size: 28px; line-height: 1.2; }
+.feature-card h3 { font-size: 18px; }
+.feature-card p { color: #aeb8c2; }
+
+/* Tuzatuvchi promptdan keyin qo'shildi: planshet va telefon */
+@media (max-width: 960px) {
+  .maps-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .maps-grid, .features-grid { grid-template-columns: 1fr; }
+  .map-cover { height: 90px; }
+  h2 { font-size: 28px; }
+}
